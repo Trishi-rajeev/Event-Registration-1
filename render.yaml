@@ -1,0 +1,35 @@
+services:
+  # Spring Boot Backend
+  - type: web
+    name: event-registration-backend
+    runtime: java
+    plan: free
+    buildCommand: cd backend && mvn clean install -DskipTests
+    startCommand: cd backend && java -jar target/backend-0.0.1-SNAPSHOT.jar
+    healthCheckPath: /api/events
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        fromDatabase:
+          name: event-registration-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: event-registration-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: event-registration-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://event-registration-frontend.onrender.com
+    autoDeploy: true
+
+databases:
+  - name: event-registration-db
+    databaseName: event_registration
+    user: event_user
+    plan: free

@@ -1,0 +1,11 @@
+target/
+.mvn/
+*.class
+*.jar
+*.war
+*.ear
+.idea/
+*.iml
+.env
+.env.local
+application-local.properties
